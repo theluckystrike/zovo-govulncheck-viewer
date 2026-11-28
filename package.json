@@ -1,0 +1,188 @@
+{
+  "name": "zovo-govulncheck-viewer",
+  "displayName": "Go govulncheck Report Viewer",
+  "description": "Inspect Go govulncheck JSON vulnerability reports offline. View OSV advisories, reachable symbol call stacks, affected modules, and fixed versions.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-govulncheck-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-govulncheck-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-govulncheck-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "govulncheck",
+    "golang",
+    "go",
+    "osv",
+    "cve",
+    "vulnerability",
+    "security",
+    "offline",
+    "viewer",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:zovo-govulncheck.viewer",
+    "onCommand:zovoGovulncheck.openWith",
+    "onCommand:zovoGovulncheck.openSample",
+    "onCommand:zovoGovulncheck.openWalkthrough",
+    "onCommand:zovoGovulncheck.auditGovulncheck",
+    "onCommand:zovoGovulncheck.diffGovulncheck",
+    "onCommand:zovoGovulncheck.exportGovulncheckInventory",
+    "onCommand:zovoGovulncheck.zovoPro.auditGovulncheck",
+    "onCommand:zovoGovulncheck.zovoPro.diffGovulncheck",
+    "onCommand:zovoGovulncheck.zovoPro.exportGovulncheckInventory",
+    "onCommand:zovoGovulncheck.zovoTitle.auditGovulncheck",
+    "onCommand:zovoGovulncheck.zovoTitle.diffGovulncheck",
+    "onCommand:zovoGovulncheck.zovoTitle.exportGovulncheckInventory",
+    "onCommand:zovoGovulncheck.enterLicense",
+    "onCommand:zovoGovulncheck.licenseStatus",
+    "onCommand:zovoGovulncheck.removeLicense",
+    "onCommand:zovoGovulncheck.openRate",
+    "onCommand:zovoGovulncheck.openTools",
+    "onCommand:zovoGovulncheck.openPro",
+    "onUri"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-govulncheck.viewer",
+        "displayName": "Go govulncheck Report Viewer",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.govulncheck.json" },
+          { "filenamePattern": "govulncheck.json" },
+          { "filenamePattern": "govulncheck-report.json" }
+        ]
+      }
+    ],
+    "commands": [
+      { "command": "zovoGovulncheck.openWith", "title": "Open in Go govulncheck Report Viewer", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.openSample", "title": "Open Sample govulncheck Report", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.openWalkthrough", "title": "Get Started", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.auditGovulncheck", "title": "Audit govulncheck vulnerability report (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.diffGovulncheck", "title": "Compare two govulncheck reports (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.exportGovulncheckInventory", "title": "Export govulncheck vulnerability inventory (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoPro.auditGovulncheck", "title": "Audit govulncheck vulnerability report (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoPro.diffGovulncheck", "title": "Compare two govulncheck reports (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoPro.exportGovulncheckInventory", "title": "Export govulncheck vulnerability inventory (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoTitle.auditGovulncheck", "title": "Audit govulncheck vulnerability report (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoTitle.diffGovulncheck", "title": "Compare two govulncheck reports (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.zovoTitle.exportGovulncheckInventory", "title": "Export govulncheck vulnerability inventory (Pro, 1 free try)", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.enterLicense", "title": "Enter Zovo Pro License Key", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.licenseStatus", "title": "Zovo Pro License Status", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.removeLicense", "title": "Remove Zovo Pro License Key", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.openRate", "title": "Rate Go govulncheck Report Viewer", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.openTools", "title": "More Free Tools by Zovo", "category": "Go govulncheck Report Viewer" },
+      { "command": "zovoGovulncheck.openPro", "title": "Zovo Pro", "category": "Go govulncheck Report Viewer" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "zovoGovulncheck.zovoTitle.auditGovulncheck", "when": "activeCustomEditorId == 'zovo-govulncheck.viewer' && config.zovoGovulncheck.showProTools", "group": "zovoPro@1" },
+        { "command": "zovoGovulncheck.zovoTitle.diffGovulncheck", "when": "activeCustomEditorId == 'zovo-govulncheck.viewer' && config.zovoGovulncheck.showProTools", "group": "zovoPro@2" },
+        { "command": "zovoGovulncheck.zovoTitle.exportGovulncheckInventory", "when": "activeCustomEditorId == 'zovo-govulncheck.viewer' && config.zovoGovulncheck.showProTools", "group": "zovoPro@3" }
+      ],
+      "explorer/context": [
+        { "command": "zovoGovulncheck.openWith", "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder", "group": "navigation@9" },
+        { "command": "zovoGovulncheck.zovoPro.auditGovulncheck", "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoGovulncheck.showProTools", "group": "zovoPro@1" },
+        { "command": "zovoGovulncheck.zovoPro.diffGovulncheck", "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoGovulncheck.showProTools", "group": "zovoPro@2" },
+        { "command": "zovoGovulncheck.zovoPro.exportGovulncheckInventory", "when": "resourceFilename =~ /\\.json$/i && !explorerResourceIsFolder && config.zovoGovulncheck.showProTools", "group": "zovoPro@3" }
+      ],
+      "commandPalette": [
+        { "command": "zovoGovulncheck.auditGovulncheck", "when": "config.zovoGovulncheck.showProTools" },
+        { "command": "zovoGovulncheck.diffGovulncheck", "when": "config.zovoGovulncheck.showProTools" },
+        { "command": "zovoGovulncheck.exportGovulncheckInventory", "when": "config.zovoGovulncheck.showProTools" },
+        { "command": "zovoGovulncheck.zovoPro.auditGovulncheck", "when": "false" },
+        { "command": "zovoGovulncheck.zovoPro.diffGovulncheck", "when": "false" },
+        { "command": "zovoGovulncheck.zovoPro.exportGovulncheckInventory", "when": "false" },
+        { "command": "zovoGovulncheck.zovoTitle.auditGovulncheck", "when": "false" },
+        { "command": "zovoGovulncheck.zovoTitle.diffGovulncheck", "when": "false" },
+        { "command": "zovoGovulncheck.zovoTitle.exportGovulncheckInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Go govulncheck Report Viewer",
+      "properties": {
+        "zovoGovulncheck.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Go govulncheck JSON files up to this size open in Go govulncheck Report Viewer."
+        },
+        "zovoGovulncheck.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Vulnerability findings shown on one page."
+        },
+        "zovoGovulncheck.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (vulnerability audit, report diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGovulncheck.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 govulncheck reports open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGovulncheck.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.govulncheck.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGovulncheck.start",
+        "title": "Get started with Go govulncheck Report Viewer",
+        "description": "Inspect Go govulncheck JSON vulnerability reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a govulncheck JSON report",
+            "description": "Click any govulncheck.json or *.govulncheck.json file in the Explorer, or run Open in Go govulncheck Report Viewer.\n[Open the sample govulncheck report](command:zovoGovulncheck.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Go govulncheck JSON report open in the viewer showing OSV advisories, reachable symbol call stacks, affected modules, and fixed versions."
+            },
+            "completionEvents": [
+              "onCommand:zovoGovulncheck.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
